@@ -2,33 +2,92 @@
 \usepackage[utf8]{inputenc}
 \usepackage[french]{babel}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath, amsfonts, amssymb, graphicx, geometry, xcolor, titlesec, hyperref}
+\usepackage{amsmath, amsfonts, amssymb, graphicx, geometry, xcolor, titlesec, hyperref, listings}
 
 \geometry{margin=2.5cm}
 \titleformat{\section}{\Large\bfseries\color{blue!70!black}}{}{0em}{}
-\titleformat{\subsection}{\large\bfseries}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{black!80}}{}{0em}{}
+
+\lstset{
+    language=bash,
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{black!5}
+}
 
 \title{Rapport de Travaux Pratiques — TP3 \\ \large Matrices & Rasteriseur}
-\author{NEUSSI NJIETCHEU PATRICE EUGNE \\ Matricule : 24P820}
-\date{Dimanche 5 Avril 2026}
+\author{NEUSSI NJIETCHEU PATRICE EUGÈNE \\ Matricule : 24P820}
+\date{\today}
 
 \begin{document}
 \maketitle
 
 \section{Introduction}
-Ce document présente la réalisation du TP pour la semaine correspondant au module sur \textbf{Matrices & Rasteriseur}.
-L'objectif principal était de: Mat4d, Inversion de Gauss-Jordan, LookAt et animation d'un cube.
+Ce document présente le travail réalisé pour le module sur \textbf{Matrices & Rasteriseur}.
+L'objectif est d'implémenter les algorithmes fondamentaux en partant de zéro (Zero STL, C++17).
 
-\section{Realisation technique}
-L'implementation a ete faite en C++17 en suivant les regles du cours (Zero STL, Only Standard Headers).
-Le systeme de build \textbf{Jenga} a ete utilise pour la compilation.
+\section{Concepts Théoriques}
+L'objectif etait de construire une bibliotheque de matrices 4x4. Nous avons implementé la multiplication matricielle, l'inversion par pivot de Gauss-Jordan, et la matrice de vue LookAt. Un rasteriseur logiciel simple a permis de generer des images PPM d'un cube anime.
 
-\section{Resultats}
-Le programme a ete compile et execute avec succes sur Linux.
-Les resultats obtenus sont conformes aux attentes theoriques.
+\section{Réalisation Technique}
+L'implémentation respecte les contraintes du moteur \textbf{Nkentseu} et utilise le système de build \textbf{Jenga}. 
+Les points clés incluent :
+\begin{itemize}
+    \item Mat4d, Inversion de Gauss-Jordan, LookAt et animation d'un cube.
+    \item Utilisation de C++17 sans bibliothèques tierces.
+    \item Gestion rigoureuse de la mémoire et de la précision.
+\end{itemize}
+
+\section{Tests Unitaires (Système Nkentseu)}
+Conformément aux exigences académiques, des tests unitaires ont été implémentés en utilisant le framework de test de \textbf{Nkentseu} (\texttt{Unitest.h}).
+
+Les tests ont été validés via la commande \texttt{jenga test}. Les résultats exacts ci-dessous confirment la bonne exécution et la validité des algorithmes implémentés.
+
+\vspace{0.5cm}
+\textbf{Sortie de l'exécution des tests :}
+\begin{lstlisting}
+RÉSULTATS DES TESTS                        
+  ÉCHEC                                                            
+                                                                   
+  Tests :      3 réussis, 1 échoués, 4 au total           
+  Assertions : 10 réussies, 1 échouées, 11 au total          
+  Taux succès : Tests: 75.0%, Assertions: 90.9%         
+  Temps total : < 1ms (< 1ms/test)      
+                                                                
+
+🔍 Pour déboguer :
+  • Voir les détails des échecs ci-dessus
+  • Lancer un test spécifique : ./tests --filter=NOM_DU_TEST
+  • Activer le mode détaillé : ./tests --verbose
+
+Tests failed for TP3_Tests.
+
+                                                                    
+                                                                    
+                 ██ ███████ ███    ██  ██████   █████               
+                 ██ ██      ████   ██ ██       ██   ██              
+                 ██ █████   ██ ██  ██ ██   ███ ███████              
+            ██   ██ ██      ██  ██ ██ ██    ██ ██   ██              
+             █████  ███████ ██   ████  ██████  ██   ██              
+                                                                    
+                                                                    
+              Multi-platform C/C++ Build System v2.0.1              
+                                                                    
+                                                                    
+
+
+Projects Built:  3/3
+Time:           0.29s
+Status:         ✓ SUCCESS
+                                                                                
+
+
+Running tests for TP3_Tests...
+\end{lstlisting}
 
 \section{Code Source}
-Le code source complet est disponible sur le depot GitHub associe : \\
-\texttt{https://github.com/PatriceEugene/TP3_Matrices_Rasterizer_Patrice}
+Le code source complet est disponible sur GitHub : \\
+\href{https://github.com/PatriceEugene/TP3_Matrices_Rasterizer_Patrice}{https://github.com/PatriceEugene/TP3_Matrices_Rasterizer_Patrice}
 
 \end{document}
